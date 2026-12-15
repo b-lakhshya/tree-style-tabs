@@ -10,3 +10,14 @@ h2 { font-size: 13px; margin: 0 0 10px; color: var(--muted); font-weight: 600; t
 .opt input { grid-row: 1 / span 2; margin: 2px 0 0; accent-color: var(--drop); }
 .opt .name { font-weight: 500; }
 .opt .hint { color: var(--muted); font-size: 12px; grid-column: 2; }
+
+h2.gap { margin-top: 36px; }
+.note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 12px; }
+.note a { color: var(--drop); }
+.actions { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.actions button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--drop); background: var(--drop); color: #fff; cursor: pointer; }
+.actions button.secondary { background: none; color: inherit; border-color: var(--line); }
+.actions button:hover { filter: brightness(1.08); }
+#status { color: var(--muted); font-size: 12px; }
+#report { max-height: 260px; overflow: auto; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  font: 11px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; margin: 0; }

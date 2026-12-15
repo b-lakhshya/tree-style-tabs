@@ -37,10 +37,14 @@ Note: Chrome does not let extensions hide the horizontal tab strip, so it stays 
 
 
 
-WHAT'S NEW IN 1.10.1
+WHAT'S NEW IN 1.10.2
+• New "Troubleshooting" section in the extension options: "Copy debug info" copies a short report (versions, counts and tab numbers, never page addresses or titles) that you can paste into a support request. Nothing is sent anywhere unless you paste it yourself.
+• More detail is now recorded locally to help track down lost parent/child relationships.
+
+EARLIER: 1.10.1
 • Fixed parent/child relationships sometimes being lost: tabs that Chrome swaps for a new one keep their place in the tree, a restart or update can no longer wipe the saved tree, and dropping a tab can no longer overwrite a just-created link.
 
-EARLIER: 1.10.0
+1.10.0
 • Duplicating a tab now puts the copy at the same level as the original: a child's copy becomes another child of the same parent.
 
 1.9.0
@@ -62,10 +66,14 @@ EARLIER: 1.10.0
 ### What's new only (same text, in its own block)
 
 ```text
-WHAT'S NEW IN 1.10.1
+WHAT'S NEW IN 1.10.2
+• New "Troubleshooting" section in the extension options: "Copy debug info" copies a short report (versions, counts and tab numbers, never page addresses or titles) that you can paste into a support request. Nothing is sent anywhere unless you paste it yourself.
+• More detail is now recorded locally to help track down lost parent/child relationships.
+
+EARLIER: 1.10.1
 • Fixed parent/child relationships sometimes being lost: tabs that Chrome swaps for a new one keep their place in the tree, a restart or update can no longer wipe the saved tree, and dropping a tab can no longer overwrite a just-created link.
 
-EARLIER: 1.10.0
+1.10.0
 • Duplicating a tab now puts the copy at the same level as the original: a child's copy becomes another child of the same parent.
 
 1.9.0
@@ -126,7 +134,7 @@ Show and organize the user's open tabs as a hierarchical tree in Chrome's side p
 - **Privacy policy URL:** needs a public web address. Host `privacy-policy.md` somewhere public (a GitHub Pages page or a gist works) and paste its link here. Fill in the contact email first.
 
 ## Files to upload
-- Package: `tree-style-tabs-1.10.1.zip`
+- Package: `tree-style-tabs-1.10.2.zip`
 - Store icon (128x128): `store-icon-128.png`
 - Screenshots (1280x800 JPEG, up to 5): `screenshot-1-dark.jpg`, `screenshot-2-light.jpg`, `screenshot-3-selection.jpg`, or your own
 - Small promo tile (440x280): `promo-small-440x280.jpg`

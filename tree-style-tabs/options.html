@@ -28,6 +28,16 @@
         <span class="hint">Always use the dark theme.</span>
       </label>
     </div>
+    <h2 class="gap">Troubleshooting</h2>
+    <p class="note">If the tree loses a relationship or something looks wrong, copy this report and paste it into a
+      <a href="https://github.com/b-lakhshya/tree-style-tabs/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a>.
+      It contains only versions, counts and tab numbers (never page addresses or titles). Nothing is sent anywhere unless you paste it yourself.</p>
+    <div class="actions">
+      <button id="copy">Copy debug info</button>
+      <button id="clear" class="secondary">Clear log</button>
+      <span id="status" role="status"></span>
+    </div>
+    <pre id="report" aria-label="Debug report preview"></pre>
   </main>
   <script src="options.js"></script>
 </body>

@@ -20,4 +20,7 @@ See [store-assets/privacy-policy.md](store-assets/privacy-policy.md).
 
 ## Support
 
-Please open an issue on this repository.
+Please open an issue on this repository. For problems with the tree, open the extension's options
+(`chrome://extensions` → Tree Style Tabs → Details → Extension options), click **Copy debug info**
+and paste the result into the issue. It contains only versions, counts and tab numbers, never page
+addresses or titles.
