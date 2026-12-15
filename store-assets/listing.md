@@ -5,7 +5,7 @@
 Copy the whole block below into the Description box.
 
 ```text
-Tree Style Tabs puts your open tabs in a vertical, hierarchical tree in Chrome's side panel, in the spirit of Firefox's Tree Style Tab.
+Tree Style Tabs puts your open tabs in a vertical, hierarchical tree in Chrome's side panel.
 
 Pages you open from a page nest under it, so a research session reads like a tree instead of a long row of tiny tabs.
 
@@ -142,4 +142,4 @@ Show and organize the user's open tabs as a hierarchical tree in Chrome's side p
 - Global promo video: optional, skip
 
 ## Name
-"Tree Style Tabs" is also the name of the well-known Firefox add-on, and the store can flag names that resemble another product. If you want to be safe, pick a different title, for example "Tabs Tree Sidebar". The title comes from `manifest.json` ("name"), and the summary from "description".
+"Tree Style Tabs" is also the name of a well-known add-on for another browser, and the store can flag names that resemble another product. If you want to be safe, pick a different title, for example "Tabs Tree Sidebar". The title comes from `manifest.json` ("name"), and the summary from "description".

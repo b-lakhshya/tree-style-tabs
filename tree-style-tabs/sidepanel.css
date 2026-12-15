@@ -8,7 +8,7 @@
   --edge: 4px;         /* panel side margin */
   --font: 13px;
   --fav: 16px;
-  /* ---- colors (Firefox Proton). Dark is the base; light overrides below. ---- */
+  /* ---- colors. Dark is the base; light overrides below. ---- */
   color-scheme: dark;
   --bg: #1c1b22; --fg: #fbfbfe; --muted: #9e9ea8; --hover: #2b2a33;
   --active: #42414d; --line: #ffffff26; --guide: #ffffff1f; --drop: #0a84ff;

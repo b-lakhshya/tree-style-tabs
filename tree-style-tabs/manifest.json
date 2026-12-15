@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tree Style Tabs",
   "version": "1.10.2",
-  "description": "Vertical, hierarchical tab tree in the side panel, like Firefox's Tree Style Tab.",
+  "description": "Your tabs as a collapsible tree in the side panel: nest, collapse, drag, group and search.",
   "minimum_chrome_version": "114",
   "permissions": [
     "tabs",
