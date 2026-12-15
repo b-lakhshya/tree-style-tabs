@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tree Style Tabs options</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <link rel="stylesheet" href="options.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Tree Style Tabs</h1>
+    <h2>Theme</h2>
+    <div id="themes" role="radiogroup" aria-label="Theme">
+      <label class="opt">
+        <input type="radio" name="theme" value="system">
+        <span class="name">System default</span>
+        <span class="hint">Follow Chrome and your computer's light or dark setting.</span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="theme" value="light">
+        <span class="name">Light</span>
+        <span class="hint">Always use the light theme.</span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="theme" value="dark">
+        <span class="name">Dark</span>
+        <span class="hint">Always use the dark theme.</span>
+      </label>
+    </div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

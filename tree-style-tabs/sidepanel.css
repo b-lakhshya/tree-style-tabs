@@ -1,0 +1,178 @@
+:root {
+  /* ---- spacing knobs: tweak these to taste ---- */
+  --row-h: 30px;       /* height of each tab row */
+  --row-gap: 2px;      /* vertical gap between rows */
+  --indent: 18px;      /* indent per nesting level */
+  --pad: 4px;          /* left padding inside a row */
+  --gap: 6px;          /* gap between twisty / favicon / title */
+  --edge: 4px;         /* panel side margin */
+  --font: 13px;
+  --fav: 16px;
+  /* ---- colors (Firefox Proton). Dark is the base; light overrides below. ---- */
+  color-scheme: dark;
+  --bg: #1c1b22; --fg: #fbfbfe; --muted: #9e9ea8; --hover: #2b2a33;
+  --active: #42414d; --line: #ffffff26; --guide: #ffffff1f; --drop: #0a84ff;
+  --input: #2b2a33; --sel: #0a84ff40; --menu: #2b2a33; --danger: #ff6a8b;
+}
+/* Theme "system": follow Chrome / the OS (no data-theme attribute set). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #f9f9fb; --fg: #15141a; --muted: #5b5b66; --hover: #ebebf0;
+    --active: #dcdce2; --line: #00000026; --guide: #00000024; --drop: #0061e0;
+    --input: #ebebf0; --sel: #0a84ff30; --menu: #ffffff; --danger: #c50042;
+  }
+}
+/* Theme "light" chosen explicitly (same values as above). */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f9f9fb; --fg: #15141a; --muted: #5b5b66; --hover: #ebebf0;
+  --active: #dcdce2; --line: #00000026; --guide: #00000024; --drop: #0061e0;
+  --input: #ebebf0; --sel: #0a84ff30; --menu: #ffffff; --danger: #c50042;
+}
+* { box-sizing: border-box; }
+html { height: 100%; }
+body { margin: 0; padding-top: 6px; min-height: 100%; background: var(--bg); color: var(--fg);
+  font: var(--font)/1.3 system-ui, -apple-system, sans-serif; user-select: none; }
+/* Inset the search row to line up with the row content (arrows/icons), not the hover halo. */
+#toolbar { display: flex; align-items: center; gap: 2px; padding: 8px calc(var(--edge) + var(--pad)) 8px; }
+#top { position: sticky; top: 0; background: var(--bg); z-index: 2;
+  overflow: hidden; max-height: 0; transition: max-height .18s ease; }
+#top.open { max-height: 64px; margin-top: -2px; }
+/* progress bar while pulling down past the top to reveal the search row */
+#pull { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 5; pointer-events: none;
+  background: var(--drop); transform-origin: left; transform: scaleX(0); opacity: 0;
+  transition: transform .08s linear, opacity .2s; }
+#search { flex: 1; min-width: 0; padding: 6px 10px; border-radius: 8px; font-size: var(--font);
+  border: 1px solid transparent; background: var(--input); color: inherit; outline: none; }
+#search:focus { border-color: var(--drop); }
+button { border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  border-radius: 6px; font-size: 15px; line-height: 1; padding: 6px 8px; }
+button:hover { background: var(--hover); color: var(--fg); }
+
+#pinned { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px var(--edge) 8px; }
+#pinned:empty { display: none; }
+#pinned .pin { width: 32px; height: 30px; display: grid; place-items: center;
+  border-radius: 8px; cursor: pointer; }
+#pinned .pin:hover, .row:hover { background: var(--hover); }
+#pinned .pin.active, .row.active, .row.active:hover { background: var(--active); }
+
+#tree, #newRowWrap { padding: 0 var(--edge); }
+.row { position: relative; display: flex; align-items: center; gap: var(--gap);
+  height: var(--row-h); margin-bottom: var(--row-gap); padding-right: 6px;
+  border-radius: 8px; cursor: pointer; }
+.row.discarded .title { opacity: .55; }
+.guide { position: absolute; top: calc(var(--row-gap) * -1); bottom: 0; width: 1px;
+  background: var(--guide); pointer-events: none; }
+
+.twisty { position: relative; width: 14px; height: 16px; flex: none; }
+.twisty.has { cursor: pointer; }
+.twisty.has::before { content: ""; position: absolute; left: 4px; top: 3px; width: 6px; height: 6px;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg); transition: transform .1s; }
+.twisty.has.collapsed::before { transform: rotate(-45deg); left: 2px; top: 5px; }
+
+.fav { width: var(--fav); height: var(--fav); flex: none; border-radius: 4px; }
+.fav.blank { background: var(--line); }
+.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 11px; color: var(--muted); flex: none; }
+.actions { display: none; flex: none; align-items: center; }
+.row:hover .actions, .row.active .actions { display: flex; }
+.actions button { font-size: 13px; padding: 3px 6px; }
+
+/* tab groups */
+.row.group { margin-top: 4px; }
+.chip, .chip-input { height: 20px; padding: 0 9px; border-radius: 10px; font-size: 12px;
+  font-weight: 500; color: #202124; max-width: 100%; }
+.chip { display: inline-flex; align-items: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.empty { opacity: .8; font-style: italic; }
+.chip-input { border: 1px solid var(--drop); background: var(--input); color: var(--fg);
+  outline: none; width: 130px; user-select: text; }
+.group-spacer { flex: 1; }
+
+#newTab { color: var(--muted); padding-left: var(--pad); }
+#newTab .plus { width: 14px; text-align: center; font-size: 17px; line-height: 1; }
+#newTab:hover { color: var(--fg); }
+
+.row.drop-before::before, .row.drop-after::after { content: ""; position: absolute;
+  left: 0; right: 0; height: 2px; background: var(--drop); z-index: 1; }
+.row.drop-before::before { top: -1px; } .row.drop-after::after { bottom: -1px; }
+.row.drop-child { outline: 2px solid var(--drop); outline-offset: -2px; }
+.row.dragging { opacity: .4; }
+
+/* multi-select */
+.row.selected, .row.selected:hover { background: var(--sel); }
+
+/* context menu */
+#menu { position: fixed; z-index: 10; min-width: 190px; max-width: calc(100vw - 8px); max-height: 85vh;
+  overflow-y: auto; padding: 4px; background: var(--menu); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 6px 20px #00000066; }
+#menu[hidden] { display: none; }
+#menu .item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px;
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#menu .item:hover:not(.disabled):not(.header) { background: var(--active); }
+#menu .item.header { cursor: default; font-size: 11px; color: var(--muted); padding: 6px 10px 2px; }
+#menu .item.disabled { opacity: .4; cursor: default; }
+#menu .item.danger { color: var(--danger); }
+#menu .sep { height: 1px; background: var(--line); margin: 4px 2px; }
+#menu .swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+.drag-ghost { position: fixed; top: -100px; left: -100px; padding: 4px 10px; border-radius: 8px;
+  background: var(--drop); color: #fff; font-size: 12px; font-weight: 600; }
+
+
+/* collapsed branch that contains the current tab */
+.row.has-active-child { background: color-mix(in srgb, var(--active) 50%, transparent); }
+.row.has-active-child:hover { background: var(--active); }
+.active-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--drop); flex: none; }
+
+/* one continuous colored bar per group, in the left margin */
+.group-body { position: relative; display: flow-root; }
+.group-body::before { content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 2px;
+  border-radius: 2px; background: var(--gc); pointer-events: none; }
+
+
+/* split view: small icon when the pair can't be shown together */
+.split-mark { flex: none; width: 12px; height: 9px; border: 1.5px solid var(--muted); border-radius: 2px;
+  background: linear-gradient(90deg, transparent calc(50% - .75px), var(--muted) calc(50% - .75px), var(--muted) calc(50% + .75px), transparent calc(50% + .75px)); opacity: .9; }
+
+/* split view, as in Chrome: two rounded cards side by side on one row */
+:root { --card: var(--hover); }
+.split-pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--row-gap); }
+.split-pair .guide { top: calc(var(--row-gap) * -1); }
+.split-pair .row { min-width: 0; margin-bottom: 0; padding-left: 8px; padding-right: 4px; border-radius: 12px; }
+.split-pair .row:not(.active):not(.selected):hover { background: var(--hover); }
+.split-pair .twisty:not(.has) { display: none; }
+.split-pair .actions { display: flex; }
+.split-pair .actions button:first-child:not(:last-child) { display: none; }
+.split-pair .badge { display: none; }
+
+/* new-tab button: a wide pill with a centered plus */
+#newTab { justify-content: center; height: var(--row-h); padding: 0; border-radius: 12px; background: var(--card); color: var(--fg); }
+#newTab:hover { background: var(--active); }
+#newTab .title { display: none; }
+#newTab .plus { width: auto; font-size: 22px; font-weight: 300; line-height: 1; }
+
+/* the first card's icon sits in the same column as the icons of the rows around it
+   (a normal row spends twisty + gap there; the card has no twisty to show) */
+.split-pair .row:first-child { padding-left: calc(var(--pad) + 14px + var(--gap)); }
+.split-pair .row:first-child:has(.twisty.has) { padding-left: var(--pad); }
+
+/* the plus is drawn, not typed, so it is centered exactly regardless of font metrics */
+#newTab .plus { position: relative; width: 11px; height: 11px; font-size: 0; flex: none; }
+#newTab .plus::before, #newTab .plus::after { content: ""; position: absolute; left: 50%; top: 50%;
+  background: currentColor; border-radius: 1px; transform: translate(-50%, -50%); }
+#newTab .plus::before { width: 11px; height: 1.5px; }
+#newTab .plus::after { width: 1.5px; height: 11px; }
+
+/* breathing room above the new-tab button (about 8px in total, as in Chrome's own vertical tabs) */
+#newRowWrap { padding-top: 6px; }
+
+/* Hover card */
+#hovercard { position: fixed; z-index: 50; padding: 10px 12px; border-radius: 12px; pointer-events: none;
+  background: var(--menu); color: var(--fg); box-shadow: 0 4px 16px #0000004d, 0 0 0 1px var(--line); }
+#hovercard[hidden] { display: none; }
+#hovercard .hc-title { font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+#hovercard .hc-url { color: var(--muted); font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hovercard .hc-note { color: var(--muted); font-size: 12px; margin-top: 6px; }

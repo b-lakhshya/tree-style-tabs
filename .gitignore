@@ -1,0 +1,8 @@
+# private signing keys and packaged builds: never publish
+*.pem
+*.crx
+*.zip
+# macOS
+.DS_Store
+# local debugging scripts
+*.mjs
