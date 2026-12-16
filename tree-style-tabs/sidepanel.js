@@ -665,6 +665,8 @@ async function moveTabsToWindow(all, windowId, index = -1) {
     await chrome.runtime.sendMessage({ type: "keepTree", ids: all }).catch(() => {});
     if (windowId == null) {
       const win = await chrome.windows.create({ tabId: all[0], focused: true });
+      // Needs a user gesture; the drag/click that got us here may still count. Ignore if Chrome refuses.
+      chrome.sidePanel.open({ windowId: win.id }).catch(() => {});
       if (all.length > 1) await chrome.tabs.move(all.slice(1), { windowId: win.id, index: -1 });
     } else {
       await chrome.tabs.move(all, { windowId, index });
@@ -837,6 +839,18 @@ document.addEventListener("drop", (e) => {
   if (e.defaultPrevented || !isForeignDrag(e)) return;
   e.preventDefault();
   acceptForeign(e, null, "after");
+});
+
+// A local drag released on empty panel space (below the list / the + row) opens a new window.
+const onEmptySpace = (e) => dragIds.length && !e.defaultPrevented && !e.target.closest?.(".row:not(#newTab)");
+document.addEventListener("dragover", (e) => { if (onEmptySpace(e)) { e.preventDefault(); e.dataTransfer.dropEffect = "move"; } });
+document.addEventListener("drop", (e) => {
+  if (!onEmptySpace(e)) return;
+  e.preventDefault();
+  const ids = dragIds;
+  dragIds = [];
+  clearDrop();
+  moveToNewWindow(ids);
 });
 
 // ---------- wiring ----------
