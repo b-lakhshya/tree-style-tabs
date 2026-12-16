@@ -14,7 +14,7 @@ FEATURES
 • Collapse and expand any branch. A collapsed branch shows how many tabs it hides, and a dot when your current tab is inside it.
 • Drag and drop to reorder, nest or un-nest tabs, with their children.
 • Multi-select with Cmd/Ctrl-click and Shift-click, then close, group, pin, reload or copy the URLs of all of them (Cmd/Ctrl+W closes the selection, Cmd/Ctrl+R reloads it, Cmd/Ctrl+C copies one URL per line).
-• Move tabs between windows: drag them out of the panel to open a new window, drag them onto another window's panel, or use "Move to window" in the right-click menu. The tree structure travels with them.
+• Move tabs between windows: drag them out of the panel, or onto empty space in it, to open a new window, drag them onto another window's panel, or use "Move to window" in the right-click menu. The tree structure travels with them.
 • Split view: tabs in a Chrome split view appear side by side on one row, as two cards. Select two tabs and choose "Open in split view" from the right-click menu, open a new tab beside one, or separate a pair again.
 • Hover card: rest the pointer on a tab to see its full title and site, and whether it is playing audio, muted, loading or asleep, as in Chrome's own tab strip.
 • Chrome tab groups, shown as a colored label with an unbroken color bar along their tabs. Rename, recolor, ungroup and close from the right-click menu.
@@ -37,11 +37,15 @@ Note: Chrome does not let extensions hide the horizontal tab strip, so it stays 
 
 
 
-WHAT'S NEW IN 1.10.2
+WHAT'S NEW IN 1.10.3
+• Drop tabs on empty space in the panel (below the list or the New Tab button) to move them, with their children, to a new window.
+• When a tab is moved to a new window, the side panel now tries to open there too (Chrome may still require a click or Alt+Shift+T).
+
+EARLIER: 1.10.2
 • New "Troubleshooting" section in the extension options: "Copy debug info" copies a short report (versions, counts and tab numbers, never page addresses or titles) that you can paste into a support request. Nothing is sent anywhere unless you paste it yourself.
 • More detail is now recorded locally to help track down lost parent/child relationships.
 
-EARLIER: 1.10.1
+1.10.1
 • Fixed parent/child relationships sometimes being lost: tabs that Chrome swaps for a new one keep their place in the tree, a restart or update can no longer wipe the saved tree, and dropping a tab can no longer overwrite a just-created link.
 
 1.10.0
@@ -66,11 +70,15 @@ EARLIER: 1.10.1
 ### What's new only (same text, in its own block)
 
 ```text
-WHAT'S NEW IN 1.10.2
+WHAT'S NEW IN 1.10.3
+• Drop tabs on empty space in the panel (below the list or the New Tab button) to move them, with their children, to a new window.
+• When a tab is moved to a new window, the side panel now tries to open there too (Chrome may still require a click or Alt+Shift+T).
+
+EARLIER: 1.10.2
 • New "Troubleshooting" section in the extension options: "Copy debug info" copies a short report (versions, counts and tab numbers, never page addresses or titles) that you can paste into a support request. Nothing is sent anywhere unless you paste it yourself.
 • More detail is now recorded locally to help track down lost parent/child relationships.
 
-EARLIER: 1.10.1
+1.10.1
 • Fixed parent/child relationships sometimes being lost: tabs that Chrome swaps for a new one keep their place in the tree, a restart or update can no longer wipe the saved tree, and dropping a tab can no longer overwrite a just-created link.
 
 1.10.0
@@ -100,7 +108,7 @@ FEATURES
 • Collapse and expand any branch. A collapsed branch shows how many tabs it hides, and a dot when your current tab is inside it.
 • Drag and drop to reorder, nest or un-nest tabs, with their children.
 • Multi-select with Cmd/Ctrl-click and Shift-click, then close, group, pin, reload or copy the URLs of all of them (Cmd/Ctrl+W closes the selection, Cmd/Ctrl+R reloads it, Cmd/Ctrl+C copies one URL per line).
-• Move tabs between windows: drag them out of the panel to open a new window, drag them onto another window's panel, or use "Move to window" in the right-click menu. The tree structure travels with them.
+• Move tabs between windows: drag them out of the panel, or onto empty space in it, to open a new window, drag them onto another window's panel, or use "Move to window" in the right-click menu. The tree structure travels with them.
 • Split view: tabs in a Chrome split view appear side by side on one row, as two cards. Select two tabs and choose "Open in split view" from the right-click menu, open a new tab beside one, or separate a pair again.
 • Hover card: rest the pointer on a tab to see its full title and site, and whether it is playing audio, muted, loading or asleep, as in Chrome's own tab strip.
 • Chrome tab groups, shown as a colored label with an unbroken color bar along their tabs. Rename, recolor, ungroup and close from the right-click menu.
@@ -134,7 +142,7 @@ Show and organize the user's open tabs as a hierarchical tree in Chrome's side p
 - **Privacy policy URL:** needs a public web address. Host `privacy-policy.md` somewhere public (a GitHub Pages page or a gist works) and paste its link here. Fill in the contact email first.
 
 ## Files to upload
-- Package: `tree-style-tabs-1.10.2.zip`
+- Package: `tree-style-tabs-1.10.3.zip`
 - Store icon (128x128): `store-icon-128.png`
 - Screenshots (1280x800 JPEG, up to 5): `screenshot-1-dark.jpg`, `screenshot-2-light.jpg`, `screenshot-3-selection.jpg`, or your own
 - Small promo tile (440x280): `promo-small-440x280.jpg`
