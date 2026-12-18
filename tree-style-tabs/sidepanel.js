@@ -223,14 +223,6 @@ function renderPinned() {
   }
 }
 
-function addGuides(row, depth) {
-  for (let d = 0; d < depth; d++) {
-    const g = document.createElement("span");
-    g.className = "guide"; g.style.left = PAD + d * INDENT + 7 + "px";
-    row.append(g);
-  }
-}
-
 function makeTwisty(has, isCollapsed, onToggle) {
   const tw = document.createElement("span");
   tw.className = "twisty";
@@ -251,7 +243,6 @@ function makeRow(node, depth, q) {
   if (splitOf(t) !== -1) row.dataset.split = splitOf(t);
   row.draggable = true;
   row.style.paddingLeft = PAD + depth * INDENT + "px";
-  addGuides(row, depth);
 
   const tw = makeTwisty(node.children.length > 0, collapsed[t.id], () => toggle(t.id));
   const title = document.createElement("span");

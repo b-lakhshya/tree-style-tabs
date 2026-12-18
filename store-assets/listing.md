@@ -37,11 +37,14 @@ Note: Chrome does not let extensions hide the horizontal tab strip, so it stays 
 
 
 
-WHAT'S NEW IN 1.10.3
+WHAT'S NEW IN 1.11.0
+• A calmer look: the nesting guide lines are gone, text is a touch smaller, and tabs have a little more room between them.
+
+EARLIER: 1.10.3
 • Drop tabs on empty space in the panel (below the list or the New Tab button) to move them, with their children, to a new window.
 • When a tab is moved to a new window, the side panel now tries to open there too (Chrome may still require a click or Alt+Shift+T).
 
-EARLIER: 1.10.2
+1.10.2
 • New "Troubleshooting" section in the extension options: "Copy debug info" copies a short report (versions, counts and tab numbers, never page addresses or titles) that you can paste into a support request. Nothing is sent anywhere unless you paste it yourself.
 • More detail is now recorded locally to help track down lost parent/child relationships.
 
@@ -70,11 +73,14 @@ EARLIER: 1.10.2
 ### What's new only (same text, in its own block)
 
 ```text
-WHAT'S NEW IN 1.10.3
+WHAT'S NEW IN 1.11.0
+• A calmer look: the nesting guide lines are gone, text is a touch smaller, and tabs have a little more room between them.
+
+EARLIER: 1.10.3
 • Drop tabs on empty space in the panel (below the list or the New Tab button) to move them, with their children, to a new window.
 • When a tab is moved to a new window, the side panel now tries to open there too (Chrome may still require a click or Alt+Shift+T).
 
-EARLIER: 1.10.2
+1.10.2
 • New "Troubleshooting" section in the extension options: "Copy debug info" copies a short report (versions, counts and tab numbers, never page addresses or titles) that you can paste into a support request. Nothing is sent anywhere unless you paste it yourself.
 • More detail is now recorded locally to help track down lost parent/child relationships.
 
@@ -142,9 +148,9 @@ Show and organize the user's open tabs as a hierarchical tree in Chrome's side p
 - **Privacy policy URL:** needs a public web address. Host `privacy-policy.md` somewhere public (a GitHub Pages page or a gist works) and paste its link here. Fill in the contact email first.
 
 ## Files to upload
-- Package: `tree-style-tabs-1.10.3.zip`
+- Package: `tree-style-tabs-1.11.0.zip`
 - Store icon (128x128): `store-icon-128.png`
-- Screenshots (1280x800 JPEG, up to 5): `screenshot-1-dark.jpg`, `screenshot-2-light.jpg`, `screenshot-3-selection.jpg`, or your own
+- Screenshots (1280x800 JPEG, up to 5): `screenshot-1-dark.jpg`, `screenshot-2-light.jpg`, `screenshot-3-selection.jpg`, or the newer `screenshot-4-dark-search.jpg`, `screenshot-5-light.jpg`, `screenshot-6-dark.jpg`
 - Small promo tile (440x280): `promo-small-440x280.jpg`
 - Marquee promo tile (1400x560): `promo-marquee-1400x560.jpg`
 - Global promo video: optional, skip

@@ -1,12 +1,12 @@
 :root {
   /* ---- spacing knobs: tweak these to taste ---- */
-  --row-h: 30px;       /* height of each tab row */
-  --row-gap: 2px;      /* vertical gap between rows */
+  --row-h: 28px;       /* height of each tab row */
+  --row-gap: 5px;      /* vertical gap between rows */
   --indent: 18px;      /* indent per nesting level */
   --pad: 4px;          /* left padding inside a row */
   --gap: 6px;          /* gap between twisty / favicon / title */
   --edge: 4px;         /* panel side margin */
-  --font: 13px;
+  --font: 12px;
   --fav: 16px;
   /* ---- colors. Dark is the base; light overrides below. ---- */
   color-scheme: dark;
@@ -52,7 +52,7 @@ button:hover { background: var(--hover); color: var(--fg); }
 
 #pinned { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px var(--edge) 8px; }
 #pinned:empty { display: none; }
-#pinned .pin { width: 32px; height: 30px; display: grid; place-items: center;
+#pinned .pin { width: 30px; height: 28px; display: grid; place-items: center;
   border-radius: 8px; cursor: pointer; }
 #pinned .pin:hover, .row:hover { background: var(--hover); }
 #pinned .pin.active, .row.active, .row.active:hover { background: var(--active); }
@@ -62,8 +62,6 @@ button:hover { background: var(--hover); color: var(--fg); }
   height: var(--row-h); margin-bottom: var(--row-gap); padding-right: 6px;
   border-radius: 8px; cursor: pointer; }
 .row.discarded .title { opacity: .55; }
-.guide { position: absolute; top: calc(var(--row-gap) * -1); bottom: 0; width: 1px;
-  background: var(--guide); pointer-events: none; }
 
 .twisty { position: relative; width: 14px; height: 16px; flex: none; }
 .twisty.has { cursor: pointer; }
@@ -139,8 +137,7 @@ button:hover { background: var(--hover); color: var(--fg); }
 /* split view, as in Chrome: two rounded cards side by side on one row */
 :root { --card: var(--hover); }
 .split-pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--row-gap); }
-.split-pair .guide { top: calc(var(--row-gap) * -1); }
-.split-pair .row { min-width: 0; margin-bottom: 0; padding-left: 8px; padding-right: 4px; border-radius: 12px; }
+.split-pair .split-pair .row { min-width: 0; margin-bottom: 0; padding-left: 8px; padding-right: 4px; border-radius: 12px; }
 .split-pair .row:not(.active):not(.selected):hover { background: var(--hover); }
 .split-pair .twisty:not(.has) { display: none; }
 .split-pair .actions { display: flex; }
